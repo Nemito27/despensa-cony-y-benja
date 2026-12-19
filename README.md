@@ -1,11 +1,32 @@
 # La despensa de Cony y Benja
-Aplicación web en español de Chile para crear varias listas privadas, organizar productos por sección, calcular ofertas por lote y buscar cada producto en Jumbo, Lider y Unimarc. La vista de invitado guarda datos en el servidor y conserva su sesión en el navegador durante 30 días. Una cuenta Google permite recuperar las listas de esa cuenta desde otro dispositivo. Las listas de invitado pertenecen a su sesión independiente.
 
-## Proyecto
-- docs/ contiene el cliente HTML, JavaScript, CSS y el logo original.
-- server/ implementa la API, las sesiones, la validación Google y la autorización por propietario.
-- drizzle/ crea las tablas accounts, sessions, lists e items en D1 (SQLite). Cada producto usa revisión para detectar ediciones simultáneas.
-- scripts/build.mjs empaqueta el Worker junto con el cliente. Node 24 o superior. Ejecuta npm test y npm run build.
+Aplicación web para organizar la compra del supermercado en Chile. Permite crear listas privadas, agrupar productos por categoría y llevar la cuenta en pesos chilenos. Desde cada lista se puede abrir la búsqueda de un producto en Jumbo, Líder o Unimarc.
+
+## Un ejemplo de compra
+
+Si agregas tres yogures a $1.200 cada uno e ingresas una oferta de $3.000 por el lote, la lista registra **$3.000 de subtotal y $600 de ahorro**. Si dejas otro producto pendiente de precio, el resumen indica cuánto suman los productos con precio conocido. Los precios los ingresa quien prepara la lista.
+
+## Cómo está construida
+
+| Parte | Qué se puede revisar |
+| --- | --- |
+| [Cliente web](docs/app.js) | Formularios, ofertas por lote, resumen de compra y búsquedas por supermercado. |
+| [API](server/api.js) | Listas privadas por propietario y control de revisiones para detectar ediciones simultáneas. |
+| [Esquema SQL](drizzle/0000_despensa.sql) | Cuentas, sesiones, listas y productos en D1 (SQLite). |
+| [Prueba de la API](tests/api.test.js) | Aislamiento entre usuarios, precios, conflicto de edición y cierre de sesión. |
+
+La sesión de invitado dura 30 días y mantiene sus propias listas en el servidor. Con una cuenta Google se pueden recuperar las listas de esa cuenta desde otro dispositivo.
+
+## Probar y compilar
+
+Ejecuta estos comandos desde la raíz del repositorio con Node.js 24 o superior.
+
+```sh
+npm test
+npm run build
+```
+
+El [script de compilación](scripts/build.mjs) empaqueta la API y los archivos del cliente en `dist/server/index.js`.
 
 ## Publicar el cliente en GitHub Pages
 Sube el contenido del proyecto a tu repositorio, incluida la carpeta docs. En Settings → Pages selecciona Deploy from a branch, main y /docs. Guarda y abre el enlace que entrega GitHub. El cliente usa la API pública indicada en docs/config.js. El origen autorizado para Pages es https://nemito27.github.io. Si usas dominio personalizado, configura por separado la URL absoluta de la API y FRONTEND_ORIGIN.
